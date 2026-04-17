@@ -1,43 +1,76 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Test index</title>
+  <title>Gestión Académica y Repositorio</title>
 </head>
-
 <body>
   <div>
-    <h1>SQL Operations</h1>
+    <h1>Gestión Académica y Repositorio</h1>
 
     <section>
-      <h2>Post Operation</h2>
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" required><br><br>
-        <label for="birthdate">Birthdate:</label><br>
-        <input type="date" id="birthdate" name="birthdate" required><br><br>
+      <h2>Registrar Profesor</h2>
 
-        <button id="postBtn">Send</button>
-      <p id="postSqlResult"></p>
+      <label for="profNombres">Nombres:</label><br>
+      <input type="text" id="profNombres" required><br><br>
+
+      <label for="profApellidos">Apellidos:</label><br>
+      <input type="text" id="profApellidos" required><br><br>
+
+      <label for="profCorreo">Correo:</label><br>
+      <input type="email" id="profCorreo" required><br><br>
+
+      <label for="profTitulo">Título académico:</label><br>
+      <input type="text" id="profTitulo" required><br><br>
+
+      <label for="profEstado">Estado:</label><br>
+      <input type="text" id="profEstado" placeholder="activo" required><br><br>
+
+      <button id="crearProfesorBtn">Registrar profesor</button>
+      <p id="profesorResult"></p>
     </section>
 
-    <section>
-      <h2>Get All Entries</h2>
-      <button id="getAllBtn">Get All</button>
-      <ul id="getAllResult"></ul>
-    </section>
+    <hr>
 
     <section>
-      <h2>Get Entry by ID</h2>
-        <label for="id">id:</label><br>
-        <input type="text" id="id" name="id" required><br><br>
-        <button id="getOneBtn">Send</button>
-      <ul id="getOneResult"></ul>
+      <h2>Registrar Tesis</h2>
+
+      <label for="tesisTitulo">Título:</label><br>
+      <input type="text" id="tesisTitulo" required><br><br>
+
+      <label for="autorNombre">Autor:</label><br>
+      <input type="text" id="autorNombre" required><br><br>
+
+      <label for="autorCorreo">Correo autor:</label><br>
+      <input type="email" id="autorCorreo" required><br><br>
+
+      <label for="tutorPrincipal">ID Tutor principal:</label><br>
+      <input type="number" id="tutorPrincipal" required><br><br>
+
+      <label for="cotutor">ID Cotutor (opcional):</label><br>
+      <input type="number" id="cotutor"><br><br>
+
+      <label for="tesisEstado">Estado:</label><br>
+      <input type="text" id="tesisEstado" placeholder="activa" required><br><br>
+
+      <button id="crearTesisBtn">Registrar tesis</button>
+      <p id="tesisResult"></p>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Consultar Estado de Tesis</h2>
+
+      <label for="tesisIdConsulta">ID Tesis:</label><br>
+      <input type="number" id="tesisIdConsulta" required><br><br>
+
+      <button id="consultarEstadoBtn">Consultar estado</button>
+      <pre id="estadoResult"></pre>
     </section>
   </div>
 
   <script src="./js/sql.js"></script>
 </body>
-
 </html>

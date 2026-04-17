@@ -1,83 +1,74 @@
-// Post Elements
-const postButton = document.getElementById("postBtn");
-const nameInput = document.getElementById("name");
-const dateInput = document.getElementById("birthdate");
+const crearProfesorBtn = document.getElementById("crearProfesorBtn");
+const crearTesisBtn = document.getElementById("crearTesisBtn");
+const consultarEstadoBtn = document.getElementById("consultarEstadoBtn");
 
-//Get Elements
-const getAllButton = document.getElementById("getAllBtn");
-const idInput = document.getElementById("id");
-const getOneButton = document.getElementById("getOneBtn");
-
-postButton.addEventListener('click', async function () {
+// Profesor
+crearProfesorBtn.addEventListener("click", async function () {
     const data = {
-        name: nameInput.value,
-        birthdate: dateInput.value
+        nombres: document.getElementById("profNombres").value,
+        apellidos: document.getElementById("profApellidos").value,
+        correo: document.getElementById("profCorreo").value,
+        titulo_academico: document.getElementById("profTitulo").value,
+        estado: document.getElementById("profEstado").value
     };
 
     try {
-        const response = await fetch('/test', {
-            method: 'POST',
+        const response = await fetch("/profesor/crear", {
+            method: "POST",
             headers: {
-                'Content-Type': 'application/json'
+                "Content-Type": "application/json"
             },
             body: JSON.stringify(data)
         });
 
-        const message = await response.text();
-        document.getElementById('postSqlResult').innerText = message;
-
+        const result = await response.json();
+        document.getElementById("profesorResult").innerText = JSON.stringify(result);
     } catch (error) {
-        console.error('Error:', error);
-        document.getElementById('postSqlResult').innerText = 'Error sending the form.';
+        console.error(error);
+        document.getElementById("profesorResult").innerText = "Error registrando profesor";
     }
 });
 
-getAllButton.addEventListener('click', async function () {
+// Tesis
+crearTesisBtn.addEventListener("click", async function () {
+    const cotutorValue = document.getElementById("cotutor").value;
+
+    const data = {
+        titulo: document.getElementById("tesisTitulo").value,
+        autor_nombre: document.getElementById("autorNombre").value,
+        autor_correo: document.getElementById("autorCorreo").value,
+        tutor_principal_id: Number(document.getElementById("tutorPrincipal").value),
+        cotutor_id: cotutorValue ? Number(cotutorValue) : null,
+        estado: document.getElementById("tesisEstado").value
+    };
+
     try {
-        const response = await fetch('/test');
-        const data = await response.json();
-
-        const list = document.getElementById('getAllResult');
-        list.innerHTML = '';
-
-        if (data.length === 0) {
-            list.innerHTML = '<li>There is no info</li>';
-            return;
-        }
-
-        data.forEach(entry => {
-            const li = document.createElement('li');
-            li.textContent = JSON.stringify(entry);
-            list.appendChild(li);
+        const response = await fetch("/tesis/crear", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
         });
 
+        const result = await response.json();
+        document.getElementById("tesisResult").innerText = JSON.stringify(result);
     } catch (error) {
-        console.error('Error getting data:', error);
-        document.getElementById('getAllResult').innerHTML = '<li>Error obtaining info.</li>';
+        console.error(error);
+        document.getElementById("tesisResult").innerText = "Error registrando tesis";
     }
 });
 
-getOneButton.addEventListener('click', async function () {
-    const id = idInput.value;
+// Consultar estado
+consultarEstadoBtn.addEventListener("click", async function () {
+    const tesisId = document.getElementById("tesisIdConsulta").value;
+
     try {
-        const response = await fetch(`/test/${id}`);
-        const data = await response.json();
-        const resultContainer = document.getElementById('getOneResult');
-        resultContainer.innerHTML = '';
-
-        if (!data || Object.keys(data).length === 0) {
-            resultContainer.innerHTML = '<li>There is no info</li>';
-            return;
-        }
-
-        Object.entries(data).forEach(([key, value]) => {
-            const li = document.createElement('li');
-            li.textContent = `${key}: ${value}`;
-            resultContainer.appendChild(li);
-        });
-
+        const response = await fetch(`/tesis/estado/${tesisId}`);
+        const result = await response.json();
+        document.getElementById("estadoResult").innerText = JSON.stringify(result, null, 2);
     } catch (error) {
-        console.error('Error getting data:', error);
-        document.getElementById('getOneResult').innerHTML = '<li>Error</li>';
+        console.error(error);
+        document.getElementById("estadoResult").innerText = "Error consultando estado";
     }
 });
